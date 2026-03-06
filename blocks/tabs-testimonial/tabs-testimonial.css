@@ -1,0 +1,110 @@
+/* Tabs Testimonial - testimonial tabs with image + quote */
+
+.tabs-testimonial .tabs-testimonial-list {
+  display: flex;
+  gap: var(--space-sm);
+  max-width: 100%;
+  overflow-x: auto;
+  padding-bottom: var(--space-sm);
+  margin-bottom: var(--space-lg);
+}
+
+.tabs-testimonial .tabs-testimonial-list button {
+  flex: 0 0 max-content;
+  margin: 0;
+  border: 1px solid var(--color-light-grey);
+  border-radius: 16px;
+  padding: 10px 20px;
+  background-color: var(--color-light-grey);
+  color: var(--text-color);
+  font-family: var(--body-font-family);
+  font-size: var(--body-font-size-s);
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+  white-space: nowrap;
+  box-shadow: none;
+}
+
+.tabs-testimonial .tabs-testimonial-list button p {
+  margin: 0;
+}
+
+.tabs-testimonial .tabs-testimonial-list button:hover {
+  background-color: var(--color-black);
+  color: var(--color-white);
+}
+
+.tabs-testimonial .tabs-testimonial-list button[aria-selected='true'] {
+  background-color: var(--color-black);
+  border-color: var(--color-black);
+  color: var(--color-white);
+  cursor: default;
+}
+
+/* Panel */
+.tabs-testimonial .tabs-testimonial-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.tabs-testimonial .tabs-testimonial-panel[aria-hidden='true'] {
+  display: none;
+}
+
+/* Panel image */
+.tabs-testimonial .tabs-testimonial-panel picture {
+  display: block;
+  line-height: 0;
+}
+
+.tabs-testimonial .tabs-testimonial-panel img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--border-radius-card);
+}
+
+/* Panel text */
+.tabs-testimonial .tabs-testimonial-panel p strong {
+  display: block;
+  font-size: var(--body-font-size-m);
+  margin-bottom: var(--space-xs);
+}
+
+/* Role / subtitle */
+.tabs-testimonial .tabs-testimonial-panel p strong + br {
+  display: none;
+}
+
+/* Quote text */
+.tabs-testimonial .tabs-testimonial-panel > div > p:last-child {
+  font-size: var(--body-font-size-l);
+  line-height: 1.5;
+  color: var(--text-color);
+  margin: 0;
+}
+
+@media (width >= 900px) {
+  .tabs-testimonial .tabs-testimonial-panel {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-xl);
+  }
+
+  .tabs-testimonial .tabs-testimonial-panel > p:first-child,
+  .tabs-testimonial .tabs-testimonial-panel picture {
+    flex: 0 0 40%;
+  }
+
+  .tabs-testimonial .tabs-testimonial-panel > div {
+    flex: 1;
+  }
+
+  .tabs-testimonial .tabs-testimonial-panel img {
+    aspect-ratio: 1 / 1;
+  }
+}

@@ -1,0 +1,66 @@
+/* Accordion FAQ - clean accordion with divider lines */
+
+.accordion-faq details {
+  border: none;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.accordion-faq details:first-of-type {
+  border-top: 1px solid #e0e0e0;
+}
+
+/* stylelint-disable-next-line no-descending-specificity */
+.accordion-faq details + details {
+  margin-top: 0;
+}
+
+.accordion-faq details summary {
+  position: relative;
+  padding: var(--space-lg) 0;
+  padding-right: 40px;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 600;
+  font-size: var(--body-font-size-m);
+  color: var(--text-color);
+  transition: color 0.2s;
+}
+
+.accordion-faq details summary p {
+  margin: 0;
+}
+
+.accordion-faq details summary::-webkit-details-marker {
+  display: none;
+}
+
+.accordion-faq details summary::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-60%) rotate(135deg);
+  width: 8px;
+  height: 8px;
+  border: 2px solid var(--text-color);
+  border-width: 2px 2px 0 0;
+  transition: transform 0.3s;
+}
+
+.accordion-faq details[open] summary::after {
+  transform: translateY(-40%) rotate(-45deg);
+}
+
+.accordion-faq details summary:hover {
+  color: var(--text-color-secondary);
+}
+
+.accordion-faq details .accordion-faq-item-body {
+  padding: 0 0 var(--space-lg);
+}
+
+.accordion-faq details .accordion-faq-item-body p {
+  color: var(--text-color-secondary);
+  margin: 0;
+  line-height: 1.6;
+}

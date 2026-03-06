@@ -1,0 +1,63 @@
+/* Cards Gallery - image grid with captions */
+
+.cards-gallery > ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-sm);
+}
+
+.cards-gallery > ul > li {
+  position: relative;
+  border-radius: var(--border-radius-card);
+  overflow: hidden;
+  background-color: var(--color-black);
+}
+
+.cards-gallery .cards-gallery-card-image {
+  line-height: 0;
+}
+
+.cards-gallery > ul > li img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+  transition: opacity 0.3s;
+}
+
+.cards-gallery > ul > li:hover img {
+  opacity: 0.8;
+}
+
+/* Caption overlay */
+.cards-gallery .cards-gallery-card-body {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: var(--space-md);
+  color: var(--color-white);
+  font-size: var(--body-font-size-s);
+  font-weight: 600;
+  background: linear-gradient(to top, rgb(0 0 0 / 60%) 0%, transparent 100%);
+}
+
+@media (width >= 600px) {
+  .cards-gallery > ul {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (width >= 900px) {
+  .cards-gallery > ul {
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-md);
+  }
+
+  .cards-gallery > ul > li img {
+    aspect-ratio: 3 / 4;
+  }
+}

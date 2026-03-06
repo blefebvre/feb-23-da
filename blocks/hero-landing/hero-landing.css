@@ -1,0 +1,110 @@
+/* Hero Landing - landing page hero with image grid + text + CTAs */
+
+.hero-landing-container .hero-landing-wrapper {
+  max-width: unset;
+  padding: 0;
+}
+
+.hero-landing {
+  position: relative;
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Mobile: stacked layout - text on top, images below */
+.hero-landing > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+/* Text content row */
+.hero-landing > div:last-child > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.hero-landing h1 {
+  color: var(--text-color);
+  margin-bottom: var(--space-sm);
+}
+
+.hero-landing p {
+  color: var(--text-color);
+  margin: 0;
+}
+
+/* Image grid row - 3 images */
+.hero-landing > div:first-child > div {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-sm);
+}
+
+.hero-landing > div:first-child > div p {
+  margin: 0;
+  line-height: 0;
+}
+
+.hero-landing > div:first-child > div img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--border-radius-card);
+}
+
+/* Button wrapper */
+.hero-landing .button-wrapper {
+  margin: var(--space-sm) 0 0;
+}
+
+.hero-landing .button-wrapper + .button-wrapper {
+  margin-top: 0;
+}
+
+/* Override no-image default white text */
+.hero-landing.no-image * {
+  color: var(--text-color);
+}
+
+@media (width >= 600px) {
+  .hero-landing > div:first-child > div {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hero-landing > div:first-child > div p:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (width >= 900px) {
+  .hero-landing {
+    padding: 0 32px;
+  }
+
+  .hero-landing > div {
+    flex-direction: row-reverse;
+    gap: 64px;
+    align-items: center;
+  }
+
+  /* Image grid takes ~60% */
+  .hero-landing > div:first-child {
+    flex: 1.2;
+  }
+
+  /* Text content takes ~40% */
+  .hero-landing > div:last-child {
+    flex: 1;
+  }
+
+  .hero-landing > div:first-child > div {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hero-landing > div:first-child > div p:first-child {
+    grid-column: 1 / -1;
+  }
+}
