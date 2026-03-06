@@ -9,20 +9,17 @@
   position: relative;
   max-width: var(--container-max-width);
   margin: 0 auto;
-  padding: 0 24px;
-}
-
-/* Mobile: stacked layout - text on top, images below */
-.hero-landing > div {
+  padding: var(--space-xl) 24px;
   display: flex;
   flex-direction: column;
   gap: var(--space-xl);
 }
 
-/* Text content row */
+/* Text content cell */
 .hero-landing > div:last-child > div {
   display: flex;
-  flex-direction: column;
+  flex-flow: column wrap;
+  align-items: flex-start;
   gap: var(--space-md);
 }
 
@@ -36,7 +33,7 @@
   margin: 0;
 }
 
-/* Image grid row - 3 images */
+/* Image grid */
 .hero-landing > div:first-child > div {
   display: grid;
   grid-template-columns: 1fr;
@@ -55,13 +52,16 @@
   border-radius: var(--border-radius-card);
 }
 
-/* Button wrapper */
-.hero-landing .button-wrapper {
-  margin: var(--space-sm) 0 0;
+/* CTA button group - side by side */
+.hero-landing .button-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  margin-top: var(--space-sm);
 }
 
-.hero-landing .button-wrapper + .button-wrapper {
-  margin-top: 0;
+.hero-landing .button-group .button-wrapper {
+  margin: 0;
 }
 
 /* Override no-image default white text */
@@ -81,10 +81,7 @@
 
 @media (width >= 900px) {
   .hero-landing {
-    padding: 0 32px;
-  }
-
-  .hero-landing > div {
+    padding: var(--space-xxl) 32px;
     flex-direction: row-reverse;
     gap: 64px;
     align-items: center;
