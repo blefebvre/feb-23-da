@@ -152,7 +152,7 @@ header .nav-brand {
   text-transform: uppercase;
 }
 
-header .nav-brand a {
+header nav .nav-brand a {
   display: flex;
   align-items: center;
   gap: 10px;
